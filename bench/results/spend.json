@@ -1,0 +1,72 @@
+{
+ "generated": "2026-12-11T07:54:39Z",
+ "bedrock_total_usd": 29.621242,
+ "by_component": {
+  "judges/qwen3-235b": 2.048655,
+  "judges/sonnet-5.5": 7.376612,
+  "pilot_and_smoke": 0.726681,
+  "simulations/agent_fixed": 4.058448,
+  "simulations/baseline": 5.07625,
+  "simulations/guarded": 3.244402,
+  "simulations/router": 3.081633,
+  "simulations/user_fixed": 4.008561
+ },
+ "hf_jobs_usd": 0.0,
+ "cap_usd": 35.0,
+ "prices_usd_per_1m_tokens": {
+  "us.anthropic.claude-haiku-5-5": {
+   "input_per_1m": 0.11,
+   "output_per_1m": 0.55,
+   "cache_write_per_1m": 0.1375,
+   "cache_read_per_1m": 0.011,
+   "source": "anthropic list price x1.10 regional premium"
+  },
+  "us.anthropic.claude-haiku-4-5-20251001-v1:0": {
+   "input_per_1m": 1.1,
+   "output_per_1m": 5.5,
+   "cache_write_per_1m": 1.375,
+   "cache_read_per_1m": 0.11,
+   "source": "anthropic list price x1.10 regional premium"
+  },
+  "us.anthropic.claude-sonnet-4-6": {
+   "input_per_1m": 3.3,
+   "output_per_1m": 16.5,
+   "cache_write_per_1m": 4.125,
+   "cache_read_per_1m": 0.33,
+   "source": "anthropic list price x1.10 regional premium"
+  },
+  "us.anthropic.claude-sonnet-5-5": {
+   "input_per_1m": 2.2,
+   "output_per_1m": 11.0,
+   "cache_write_per_1m": 2.75,
+   "cache_read_per_1m": 0.11,
+   "source": "anthropic list price x1.10 regional premium"
+  },
+  "qwen.qwen3-235b-a22b-2507-v1:0": {
+   "input_per_1m": 0.2266,
+   "output_per_1m": 0.9064,
+   "cache_write_per_1m": 0.2266,
+   "cache_read_per_1m": 0.2266,
+   "source": "bedrock on-demand (Sydney row)"
+  },
+  "qwen.qwen3-32b-v1:0": {
+   "input_per_1m": 0.1545,
+   "output_per_1m": 0.618,
+   "cache_write_per_1m": 0.1545,
+   "cache_read_per_1m": 0.1545,
+   "source": "bedrock on-demand (Sydney row)"
+  }
+ },
+ "prices_read_on": "2026-12-11",
+ "price_sources": {
+  "anthropic": "https://platform.claude.com/docs/en/about-claude/pricing",
+  "bedrock": "https://aws.amazon.com/bedrock/pricing/"
+ },
+ "pilot": {
+  "conversations": 18,
+  "mean_cost_per_conversation_usd": 0.022823611111111114,
+  "planned_conversations": 840,
+  "estimate_before_full_run_usd": 19.171833333333336,
+  "note": "estimated from 18 pilot conversations (6 tasks x 3 designs) before the full run; memoised arms cost less than the estimate because repeated inputs are not sent"
+ }
+}

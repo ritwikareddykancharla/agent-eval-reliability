@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How much of a tau2-bench result is noise, whether an LLM judge agrees with the programmatic reward, and which differences between agent designs 40 tasks can detect.">
+  <title>Noise, judges and detectable differences in a tool-using agent evaluation</title>
+  <script>try{var q=new URLSearchParams(location.search).get("theme");if(q)localStorage.setItem("theme",q);var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 fill=%27%230e7c6b%27/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+<header class="site"><div class="bar">
+  <a class="brand" href="#top"><span class="mark">ER</span><span class="name">agent-eval-reliability</span></a>
+  <nav aria-label="Sections">
+    <a href="#grid">Grid</a><a href="#noise">Noise</a><a href="#mdd">Detectable difference</a><a href="#judges">Judges</a><a href="#designs">Designs</a>
+  </nav>
+  <button class="theme" type="button" aria-label="Switch between light and dark theme"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+</div></header>
+
+<main><div class="wrap">
+  <header class="post-head">
+    <p class="eyebrow">Evaluation study on tau2-bench v2.0.0</p>
+    <h1 class="post-title">Noise, LLM judges and detectable differences in a tool-using agent evaluation</h1>
+    <p class="meta"><span>40 tasks, retail and airline</span><span>Agent: Claude Haiku 5.5</span><span>User simulator: Claude Sonnet 4.6, temperature 0</span><span>Judges: Claude Sonnet 5.5, Qwen3-235B</span><span>Amazon Bedrock, us-west-2</span></p>
+    <div class="toc"><a class="chip" href="#grid">Task-by-trial grid</a><a class="chip" href="#noise">Noise</a><a class="chip" href="#mdd">Detectable difference</a><a class="chip" href="#judges">Judges</a><a class="chip" href="#planted">Planted flaws</a><a class="chip" href="#designs">Designs</a><a class="chip" href="#spend">Spend</a><a class="chip" href="#limits">Not verified</a></div>
+  </header>
+
+  <div class="post-grid">
+    <aside class="side" aria-label="Contents">
+      <p class="side-k"><span>Contents</span><span class="side-pct" aria-hidden="true">0%</span></p>
+      <div class="side-bar" aria-hidden="true"><i></i></div>
+      <ol class="side-list">
+        <li><a href="#grid"><span class="sn">01</span><span>Task-by-trial grid</span></a></li>
+        <li><a href="#noise"><span class="sn">02</span><span>How much is noise</span></a></li>
+        <li><a href="#mdd"><span class="sn">03</span><span>Minimum detectable difference</span></a></li>
+        <li><a href="#judges"><span class="sn">04</span><span>LLM judges against the reward</span></a></li>
+        <li><a href="#planted"><span class="sn">05</span><span>Planted flaws</span></a></li>
+        <li><a href="#designs"><span class="sn">06</span><span>Three agent designs</span></a></li>
+        <li><a href="#spend"><span class="sn">07</span><span>Cost and spend</span></a></li>
+        <li><a href="#limits"><span class="sn">08</span><span>What was not verified</span></a></li>
+      </ol>
+    </aside>
+
+    <div class="post-body">
+      <div class="tldr" id="abstract"><p class="tk">Abstract</p>
+        <p>A customer-service agent is evaluated on 40 tau2-bench tasks with the benchmark's own user simulator and programmatic reward (database state plus required information). Three questions are measured: how much of the result changes between identical runs, whether an LLM judge reading the conversation agrees with the reward, and which differences between agent designs this evaluation can detect at all.</p>
+        <div id="abstract-results"><p class="notice">Loading results from <code>data/summary.json</code>.</p></div>
+      </div>
+
+      <h2 id="grid"><span class="num">01</span>Task-by-trial grid</h2>
+      <p>Each row is a task and each column an identical, independent run of the same agent on it. A filled square is a pass under the tau2 reward, a crossed square a fail. Rows marked on the left flip: the same agent both passed and failed them. Select a square to read that conversation, the database changes it made against the expected ones, and each judge's verdicts beside the reward.</p>
+      <figure class="fig wide">
+        <div class="plate">
+          <div class="controls">
+            <fieldset><legend class="ctl-k">Arm</legend><div class="seg" id="arm-seg" role="group" aria-label="Arm"></div></fieldset>
+            <fieldset><legend class="ctl-k">Sort rows by</legend><div class="seg" id="sort-seg" role="group" aria-label="Sort rows by">
+              <button type="button" data-sort="flip" aria-pressed="true">Flip first</button><button type="button" data-sort="rate" aria-pressed="false">Pass rate</button><button type="button" data-sort="task" aria-pressed="false">Task id</button>
+            </div></fieldset>
+            <fieldset><legend class="ctl-k">Domain</legend><div class="seg" id="dom-seg" role="group" aria-label="Domain">
+              <button type="button" data-dom="all" aria-pressed="true">Both</button><button type="button" data-dom="retail" aria-pressed="false">Retail</button><button type="button" data-dom="airline" aria-pressed="false">Airline</button>
+            </div></fieldset>
+            <div class="legend" aria-hidden="true"><span><i class="key pass"></i>pass</span><span><i class="key fail"></i>fail</span><span><i class="key err"></i>harness error</span></div>
+          </div>
+          <div class="lab">
+            <div class="gridbox" id="gridbox"><p class="notice">Loading grid.</p></div>
+            <section class="insp" id="insp" aria-live="polite" aria-label="Selected conversation"><p class="insp-empty">Select a square to open that conversation.</p></section>
+          </div>
+        </div>
+        <figcaption><b>Figure 1.</b> <span id="fig1-cap">Outcomes per task and trial under the tau2 reward.</span></figcaption>
+      </figure>
+
+      <h2 id="noise"><span class="num">02</span>How much is noise</h2>
+      <p>pass^k is the probability that all of k fresh runs of a task pass, estimated without bias from the five runs and averaged over tasks; intervals are 95% bootstrap intervals over tasks. Two further arms separate the sources of run-to-run variation. In one the agent is held fixed and the user simulator is free; in the other the user simulator is held fixed and the agent is free. Bedrock offers no sampling seed, so "held fixed" means that the first reply sampled for an exact input is stored and returned again whenever that input recurs. Once the free party writes something new, the fixed party sees an input it has not seen before and samples a fresh reply, so the separation is partial.</p>
+      <div id="noise-out"></div>
+
+      <h2 id="mdd"><span class="num">03</span>Minimum detectable difference</h2>
+      <p>The smallest change in pass^1 that a paired comparison on the same tasks would detect with 80% power at the 5% level. Per-task success probabilities come from the baseline's five runs, shrunk towards the pooled rate so that a task seen 5 of 5 times still has some variance; the second agent is the first with every task's probability shifted by the same amount on the logit scale. Tasks are resampled to simulate larger task sets. The baseline already passes most tasks, so there is little room above it: the figure uses the smallest detectable drop, which is what a regression test needs, and the table in the README also gives the smallest detectable rise where one exists.</p>
+      <div id="mdd-out"></div>
+
+      <h2 id="judges"><span class="num">04</span>LLM judges against the reward</h2>
+      <p>Two judges read each graded conversation with the full domain policy and the same rubric, in two modes. In the final-reply mode the judge sees the customer's messages and the agent's last reply, which is what a grader of chat transcripts usually has. In the trajectory mode it sees every message, tool call and tool result. Neither sees the hidden task instructions or the expected actions. Each judge grades each conversation five times. The tau2 reward is the reference; the judged class is "pass".</p>
+      <div id="judge-out"></div>
+
+      <h2 id="planted"><span class="num">05</span>Planted flaws</h2>
+      <p>Conversations that the reward scored as passes were edited in three ways, keeping the label FAIL: one argument of the last write call changed to another valid value, an unrequested write inserted before the final reply, and the identity or ownership lookups removed. After each edit the tool calls are re-executed on a fresh database so that tool results stay consistent, and the tau2 reward is recomputed.</p>
+      <div id="planted-out"></div>
+
+      <h2 id="designs"><span class="num">06</span>Three agent designs</h2>
+      <p>Same 40 tasks, three runs each, same model, same user simulator. The baseline is tau2's own <code>llm_agent</code> with the full policy. The router sends each customer message to one of three specialists, each with part of the policy and only its own write tools. The guarded agent has a policy shortened to about a third, and code checks each write call against the policy and the database before it runs; a blocked call is not executed and the agent is told which rule it broke.</p>
+      <div id="design-out"></div>
+
+      <h2 id="spend"><span class="num">07</span>Cost and spend</h2>
+      <div id="spend-out"></div>
+
+      <h2 id="limits"><span class="num">08</span>What was not verified</h2>
+      <ul>
+        <li>One agent model and one user-simulator model. The noise figures describe this pairing, not tau2-bench in general.</li>
+        <li>The split of variance between agent and user simulator is partial: Bedrock has no seed, and memoising one party only fixes its reply to an input it has already seen.</li>
+        <li>Judges are compared with the tau2 reward, not with human labels. The reward checks the final database and required strings; it does not check procedure, so a judge that fails a conversation the reward passed is not necessarily wrong.</li>
+        <li>Judge intervals bootstrap over conversations; the three graded runs of a task are not independent, so the intervals are somewhat narrow.</li>
+        <li>Prices are list prices read on 2026-12-11; Bedrock prices for the Claude models did not render on the AWS page and were taken from Anthropic's list price with the 10% regional-endpoint premium.</li>
+      </ul>
+      <p class="foot">Every number on this page is read from <code>bench/results/*.json</code>, copied to <code>ui/data/</code> by <code>bench/build_ui_data.py</code>.</p>
+    </div>
+  </div>
+</div></main>
+<script src="app.js"></script>
+</body>
+</html>

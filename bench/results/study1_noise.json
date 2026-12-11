@@ -1,0 +1,664 @@
+{
+ "generated": "2026-12-11T07:54:32Z",
+ "tau2": {
+  "release": "v2.0.0",
+  "commit": "989d3285ae669e49503324bdb9981bf14fccedeb"
+ },
+ "agent_model": "us.anthropic.claude-haiku-5-5",
+ "user_simulator_model": "us.anthropic.claude-sonnet-4-6",
+ "user_simulator_temperature": 0.0,
+ "agent_temperature": "not settable (Bedrock rejects temperature for this model); provider default sampling",
+ "reward": "tau2 v2.0.0 reward with EvaluationType.ALL: DB state match x communicate check (substring scorer); the 40 tasks have no LLM-graded component",
+ "region": "us-west-2",
+ "study": "noise",
+ "task_selection": {
+  "seed": 20261211,
+  "domains": {
+   "retail": {
+    "test_split_size": 40,
+    "excluded_llm_graded": 11,
+    "eligible": 29
+   },
+   "airline": {
+    "test_split_size": 20,
+    "excluded_llm_graded": 0,
+    "eligible": 20
+   }
+  },
+  "selected": [
+   "retail:12",
+   "retail:17",
+   "retail:18",
+   "retail:26",
+   "retail:27",
+   "retail:32",
+   "retail:42",
+   "retail:49",
+   "retail:51",
+   "retail:53",
+   "retail:55",
+   "retail:56",
+   "retail:61",
+   "retail:65",
+   "retail:79",
+   "retail:86",
+   "retail:90",
+   "retail:94",
+   "retail:101",
+   "retail:102",
+   "airline:2",
+   "airline:6",
+   "airline:8",
+   "airline:13",
+   "airline:16",
+   "airline:18",
+   "airline:19",
+   "airline:22",
+   "airline:24",
+   "airline:25",
+   "airline:26",
+   "airline:29",
+   "airline:30",
+   "airline:31",
+   "airline:32",
+   "airline:35",
+   "airline:37",
+   "airline:44",
+   "airline:45",
+   "airline:48"
+  ]
+ },
+ "harness_errors": 0,
+ "pass_k": [
+  {
+   "k": 1,
+   "value": 0.845,
+   "lo": 0.7649999999999999,
+   "hi": 0.9199999999999999
+  },
+  {
+   "k": 2,
+   "value": 0.76,
+   "lo": 0.65,
+   "hi": 0.8625
+  },
+  {
+   "k": 3,
+   "value": 0.7025,
+   "lo": 0.575,
+   "hi": 0.8225000000000001
+  },
+  {
+   "k": 4,
+   "value": 0.66,
+   "lo": 0.52,
+   "hi": 0.7949999999999999
+  },
+  {
+   "k": 5,
+   "value": 0.625,
+   "lo": 0.475,
+   "hi": 0.775
+  }
+ ],
+ "pass_k_by_domain": {
+  "retail": [
+   {
+    "k": 1,
+    "value": 0.8699999999999999,
+    "lo": 0.76,
+    "hi": 0.96
+   },
+   {
+    "k": 5,
+    "value": 0.7,
+    "lo": 0.5,
+    "hi": 0.9
+   }
+  ],
+  "airline": [
+   {
+    "k": 1,
+    "value": 0.8200000000000001,
+    "lo": 0.6900000000000002,
+    "hi": 0.9200000000000002
+   },
+   {
+    "k": 5,
+    "value": 0.55,
+    "lo": 0.35,
+    "hi": 0.75
+   }
+  ]
+ },
+ "matrix": {
+  "airline:13": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "airline:16": [
+   1,
+   1,
+   1,
+   1,
+   0
+  ],
+  "airline:18": [
+   0,
+   1,
+   1,
+   1,
+   1
+  ],
+  "airline:19": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "airline:2": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "airline:22": [
+   1,
+   1,
+   1,
+   1,
+   0
+  ],
+  "airline:24": [
+   1,
+   1,
+   1,
+   1,
+   0
+  ],
+  "airline:25": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "airline:26": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "airline:29": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "airline:30": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "airline:31": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "airline:32": [
+   0,
+   1,
+   1,
+   0,
+   0
+  ],
+  "airline:35": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "airline:37": [
+   1,
+   1,
+   0,
+   1,
+   1
+  ],
+  "airline:44": [
+   0,
+   1,
+   0,
+   1,
+   0
+  ],
+  "airline:45": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "airline:48": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "airline:6": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "airline:8": [
+   1,
+   0,
+   1,
+   0,
+   1
+  ],
+  "retail:101": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "retail:102": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "retail:12": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "retail:17": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "retail:18": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "retail:26": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "retail:27": [
+   0,
+   0,
+   1,
+   0,
+   1
+  ],
+  "retail:32": [
+   0,
+   1,
+   1,
+   0,
+   1
+  ],
+  "retail:42": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "retail:49": [
+   0,
+   1,
+   0,
+   0,
+   0
+  ],
+  "retail:51": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "retail:53": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "retail:55": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "retail:56": [
+   1,
+   1,
+   0,
+   1,
+   1
+  ],
+  "retail:61": [
+   1,
+   1,
+   0,
+   1,
+   1
+  ],
+  "retail:65": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "retail:79": [
+   1,
+   0,
+   1,
+   1,
+   0
+  ],
+  "retail:86": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "retail:90": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "retail:94": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ "single_run_spread": {
+  "per_trial_pass_rate": [
+   0.825,
+   0.9,
+   0.85,
+   0.85,
+   0.8
+  ],
+  "min": 0.8,
+  "max": 0.9
+ },
+ "conditions": {
+  "baseline": {
+   "n_tasks": 40,
+   "k": 5,
+   "pass1": 0.845,
+   "flip_rate": 0.35,
+   "flip_rate_ci": [
+    0.2,
+    0.5
+   ],
+   "flipping_tasks": 14,
+   "within_task_variance": 0.08499999999999999,
+   "within_task_variance_ci": [
+    0.05,
+    0.12250000000000001
+   ],
+   "between_task_variance": 0.04758974358974358,
+   "se_pass1": 0.04018387225919858,
+   "description": "tau2's default single-prompt LLM agent (llm_agent); both parties sample freely",
+   "memo_hit_share": null
+  },
+  "agent_fixed": {
+   "n_tasks": 40,
+   "k": 5,
+   "pass1": 0.8949999999999999,
+   "flip_rate": 0.2,
+   "flip_rate_ci": [
+    0.075,
+    0.325
+   ],
+   "flipping_tasks": 8,
+   "within_task_variance": 0.0475,
+   "within_task_variance_ci": [
+    0.01993750000000002,
+    0.08
+   ],
+   "between_task_variance": 0.047910256410256404,
+   "se_pass1": 0.037884778081129236,
+   "description": "baseline agent memoised: the first reply sampled for an exact input is reused; user simulator free",
+   "memo_hit_share": 0.37782909930715936
+  },
+  "user_fixed": {
+   "n_tasks": 40,
+   "k": 5,
+   "pass1": 0.8850000000000001,
+   "flip_rate": 0.275,
+   "flip_rate_ci": [
+    0.15,
+    0.425
+   ],
+   "flipping_tasks": 11,
+   "within_task_variance": 0.06999999999999999,
+   "within_task_variance_ci": [
+    0.034999999999999996,
+    0.1075
+   ],
+   "between_task_variance": 0.03294871794871795,
+   "se_pass1": 0.034259567258182765,
+   "description": "user simulator memoised; agent samples freely",
+   "memo_hit_share": 0.17474302496328928
+  }
+ },
+ "flip_rate_by_domain": {
+  "retail": 0.3,
+  "airline": 0.4
+ },
+ "divergence": {
+  "pairs": 400,
+  "identical_pairs": 0,
+  "first_divergence_by": {
+   "agent": 234,
+   "user": 166
+  },
+  "first_divergence_by_when_outcomes_differ": {
+   "agent": 31,
+   "user": 37
+  },
+  "median_divergence_index": 2.0
+ },
+ "mdd_model": "paired two-sided z-test at alpha 0.05 on per-task success-rate differences; agent B = agent A shifted by a constant on the logit scale (down for a regression, up for an improvement); per-task probabilities from the baseline (5 trials, Beta prior of strength 1 at the pooled rate); tasks resampled with replacement; 2000 simulations per point; smallest difference in steps of 0.01 with power >= 0.8",
+ "mdd_direction": "mdd is the smallest drop in pass^1 (a regression) detected with 80% power; mdd_rise is the smallest rise, NaN when the room between the baseline and 100% is smaller than any detectable rise",
+ "mdd_grid": [
+  {
+   "n_tasks": 20,
+   "k": 1,
+   "mdd": 0.32,
+   "mdd_rise": null
+  },
+  {
+   "n_tasks": 40,
+   "k": 1,
+   "mdd": 0.21,
+   "mdd_rise": 0.15
+  },
+  {
+   "n_tasks": 80,
+   "k": 1,
+   "mdd": 0.15,
+   "mdd_rise": 0.12
+  },
+  {
+   "n_tasks": 160,
+   "k": 1,
+   "mdd": 0.1,
+   "mdd_rise": 0.09
+  },
+  {
+   "n_tasks": 320,
+   "k": 1,
+   "mdd": 0.07,
+   "mdd_rise": 0.07
+  },
+  {
+   "n_tasks": 640,
+   "k": 1,
+   "mdd": 0.05,
+   "mdd_rise": 0.05
+  },
+  {
+   "n_tasks": 20,
+   "k": 3,
+   "mdd": 0.19,
+   "mdd_rise": 0.15
+  },
+  {
+   "n_tasks": 40,
+   "k": 3,
+   "mdd": 0.13,
+   "mdd_rise": 0.1
+  },
+  {
+   "n_tasks": 80,
+   "k": 3,
+   "mdd": 0.09,
+   "mdd_rise": 0.08
+  },
+  {
+   "n_tasks": 160,
+   "k": 3,
+   "mdd": 0.06,
+   "mdd_rise": 0.06
+  },
+  {
+   "n_tasks": 320,
+   "k": 3,
+   "mdd": 0.04,
+   "mdd_rise": 0.04
+  },
+  {
+   "n_tasks": 640,
+   "k": 3,
+   "mdd": 0.03,
+   "mdd_rise": 0.03
+  },
+  {
+   "n_tasks": 20,
+   "k": 5,
+   "mdd": 0.14,
+   "mdd_rise": 0.12
+  },
+  {
+   "n_tasks": 40,
+   "k": 5,
+   "mdd": 0.1,
+   "mdd_rise": 0.08
+  },
+  {
+   "n_tasks": 80,
+   "k": 5,
+   "mdd": 0.07,
+   "mdd_rise": 0.06
+  },
+  {
+   "n_tasks": 160,
+   "k": 5,
+   "mdd": 0.05,
+   "mdd_rise": 0.04
+  },
+  {
+   "n_tasks": 320,
+   "k": 5,
+   "mdd": 0.04,
+   "mdd_rise": 0.03
+  },
+  {
+   "n_tasks": 640,
+   "k": 5,
+   "mdd": 0.03,
+   "mdd_rise": 0.03
+  },
+  {
+   "n_tasks": 20,
+   "k": 10,
+   "mdd": 0.1,
+   "mdd_rise": 0.09
+  },
+  {
+   "n_tasks": 40,
+   "k": 10,
+   "mdd": 0.07,
+   "mdd_rise": 0.06
+  },
+  {
+   "n_tasks": 80,
+   "k": 10,
+   "mdd": 0.05,
+   "mdd_rise": 0.05
+  },
+  {
+   "n_tasks": 160,
+   "k": 10,
+   "mdd": 0.03,
+   "mdd_rise": 0.03
+  },
+  {
+   "n_tasks": 320,
+   "k": 10,
+   "mdd": 0.03,
+   "mdd_rise": 0.03
+  },
+  {
+   "n_tasks": 640,
+   "k": 10,
+   "mdd": 0.02,
+   "mdd_rise": 0.02
+  }
+ ],
+ "mdd_headline": {
+  "k1": 0.21,
+  "k3": 0.13,
+  "k5": 0.1
+ },
+ "mdd_rise_headline": {
+  "k1": 0.15,
+  "k3": 0.1,
+  "k5": 0.08
+ }
+}

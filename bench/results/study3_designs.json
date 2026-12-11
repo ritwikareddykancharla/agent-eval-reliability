@@ -1,0 +1,237 @@
+{
+ "generated": "2026-12-11T07:54:39Z",
+ "tau2": {
+  "release": "v2.0.0",
+  "commit": "989d3285ae669e49503324bdb9981bf14fccedeb"
+ },
+ "agent_model": "us.anthropic.claude-haiku-5-5",
+ "user_simulator_model": "us.anthropic.claude-sonnet-4-6",
+ "user_simulator_temperature": 0.0,
+ "agent_temperature": "not settable (Bedrock rejects temperature for this model); provider default sampling",
+ "reward": "tau2 v2.0.0 reward with EvaluationType.ALL: DB state match x communicate check (substring scorer); the 40 tasks have no LLM-graded component",
+ "region": "us-west-2",
+ "study": "designs",
+ "k": 3,
+ "designs": {
+  "baseline": {
+   "description": "tau2's default single-prompt LLM agent (llm_agent); both parties sample freely",
+   "n_tasks": 40,
+   "pass_k": [
+    {
+     "k": 1,
+     "value": 0.8583333333333332,
+     "lo": 0.775,
+     "hi": 0.9333333333333332
+    },
+    {
+     "k": 2,
+     "value": 0.7666666666666666,
+     "lo": 0.65,
+     "hi": 0.875
+    },
+    {
+     "k": 3,
+     "value": 0.7,
+     "lo": 0.55,
+     "hi": 0.85
+    }
+   ],
+   "pass1_by_domain": {
+    "retail": 0.8666666666666666,
+    "airline": 0.85
+   },
+   "harness_errors": 0,
+   "conversations": 120,
+   "agent_calls_per_conversation": 10.975,
+   "agent_input_tokens_per_conversation": 103138.16666666667,
+   "agent_output_tokens_per_conversation": 3023.8416666666667,
+   "agent_cost_per_conversation": 0.00391115,
+   "user_sim_cost_per_conversation": 0.021311716666666668,
+   "agent_cost_per_success": 0.004556679611650486,
+   "agent_time_per_conversation_p50_s": 30.2625,
+   "agent_time_per_conversation_p95_s": 72.76979999999999,
+   "turn_latency_p50_s": 4.425,
+   "turn_latency_p95_s": 16.997399999999992
+  },
+  "router": {
+   "description": "router call plus three specialist sub-agents per domain",
+   "n_tasks": 40,
+   "pass_k": [
+    {
+     "k": 1,
+     "value": 0.7666666666666666,
+     "lo": 0.65,
+     "hi": 0.875
+    },
+    {
+     "k": 2,
+     "value": 0.6916666666666667,
+     "lo": 0.55,
+     "hi": 0.8166666666666667
+    },
+    {
+     "k": 3,
+     "value": 0.65,
+     "lo": 0.5,
+     "hi": 0.8
+    }
+   ],
+   "pass1_by_domain": {
+    "retail": 0.7833333333333333,
+    "airline": 0.7499999999999999
+   },
+   "harness_errors": 0,
+   "conversations": 120,
+   "agent_calls_per_conversation": 17.416666666666668,
+   "agent_input_tokens_per_conversation": 78418.4,
+   "agent_output_tokens_per_conversation": 3493.8083333333334,
+   "agent_cost_per_conversation": 0.0045707,
+   "user_sim_cost_per_conversation": 0.021109591666666667,
+   "agent_cost_per_success": 0.005961782608695652,
+   "agent_time_per_conversation_p50_s": 41.474999999999994,
+   "agent_time_per_conversation_p95_s": 84.82549999999999,
+   "turn_latency_p50_s": 6.65,
+   "turn_latency_p95_s": 14.968300000000003
+  },
+  "guarded": {
+   "description": "policy rules checked in code before each write tool, shorter prompt",
+   "n_tasks": 40,
+   "pass_k": [
+    {
+     "k": 1,
+     "value": 0.7666666666666666,
+     "lo": 0.65,
+     "hi": 0.875
+    },
+    {
+     "k": 2,
+     "value": 0.6916666666666667,
+     "lo": 0.5583333333333333,
+     "hi": 0.825
+    },
+    {
+     "k": 3,
+     "value": 0.65,
+     "lo": 0.5,
+     "hi": 0.8
+    }
+   ],
+   "pass1_by_domain": {
+    "retail": 0.8666666666666666,
+    "airline": 0.6666666666666666
+   },
+   "harness_errors": 0,
+   "conversations": 120,
+   "agent_calls_per_conversation": 12.008333333333333,
+   "agent_input_tokens_per_conversation": 93018.28333333334,
+   "agent_output_tokens_per_conversation": 3365.883333333333,
+   "agent_cost_per_conversation": 0.003972133333333333,
+   "user_sim_cost_per_conversation": 0.023064575,
+   "agent_cost_per_success": 0.00518104347826087,
+   "agent_time_per_conversation_p50_s": 33.528999999999996,
+   "agent_time_per_conversation_p95_s": 66.21674999999999,
+   "turn_latency_p50_s": 4.665,
+   "turn_latency_p95_s": 12.125799999999995
+  }
+ },
+ "paired_vs_baseline": {
+  "router": {
+   "pass1": {
+    "diff": -0.09166666666666666,
+    "lo": -0.2,
+    "hi": 0.008333333333333333,
+    "n_tasks": 40,
+    "inside_mdd": true,
+    "ci_includes_zero": true
+   },
+   "pass3": {
+    "diff": -0.05,
+    "lo": -0.225,
+    "hi": 0.125,
+    "n_tasks": 40,
+    "ci_includes_zero": true
+   },
+   "agent_cost_per_conversation": {
+    "diff": 0.0006595499999999998,
+    "lo": 0.0003354706249999999,
+    "hi": 0.0009423920833333332,
+    "n_tasks": 40
+   },
+   "agent_input_tokens_per_conversation": {
+    "diff": -24719.76666666667,
+    "lo": -30483.321249999997,
+    "hi": -19111.31500000001,
+    "n_tasks": 40
+   },
+   "agent_time_per_conversation_s": {
+    "diff": 11.238408333333334,
+    "lo": 6.7886227083333335,
+    "hi": 15.333402500000002,
+    "n_tasks": 40
+   }
+  },
+  "guarded": {
+   "pass1": {
+    "diff": -0.09166666666666666,
+    "lo": -0.2,
+    "hi": 0.008333333333333337,
+    "n_tasks": 40,
+    "inside_mdd": true,
+    "ci_includes_zero": true
+   },
+   "pass3": {
+    "diff": -0.05,
+    "lo": -0.225,
+    "hi": 0.125,
+    "n_tasks": 40,
+    "ci_includes_zero": true
+   },
+   "agent_cost_per_conversation": {
+    "diff": 6.098333333333338e-05,
+    "lo": -0.0003893552083333333,
+    "hi": 0.0005316027083333332,
+    "n_tasks": 40
+   },
+   "agent_input_tokens_per_conversation": {
+    "diff": -10119.883333333335,
+    "lo": -20642.443125,
+    "hi": 741.5283333333293,
+    "n_tasks": 40
+   },
+   "agent_time_per_conversation_s": {
+    "diff": 2.022958333333334,
+    "lo": -2.8160245833333324,
+    "hi": 6.897390833333334,
+    "n_tasks": 40
+   }
+  }
+ },
+ "mdd_pass1_at_k3": 0.13,
+ "guard": {
+  "conversations": 120,
+  "conversations_with_a_block": 31,
+  "blocks": 41,
+  "pass_rate_when_blocked": 0.6774193548387096,
+  "blocks_by_rule": {
+   "Cancellation not allowed: the booking is older than 24 hours, no flight was cancelled by t": 24,
+   "Basic economy flights cannot be modified (only the cabin can be changed)": 9,
+   "The number of passengers cannot change": 3,
+   "Cabin cannot be changed after any flight in the reservation has been flown": 2,
+   "Part of this trip has already been flown; it cannot be cancelled": 1,
+   "Order status is 'processed'; only 'pending' orders can be cancelled or modified": 1,
+   "Checked bags can be added but not removed (currently 1)": 1
+  }
+ },
+ "router": {
+  "routing_calls": 739,
+  "specialists_used": {
+   "pending_orders": 140,
+   "account": 112,
+   "delivered_orders": 120,
+   "changes": 187,
+   "cancellations": 110,
+   "booking": 70
+  },
+  "conversations_with_a_switch": 77
+ }
+}

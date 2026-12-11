@@ -1,0 +1,28 @@
+{
+ "written": "2026-12-11, before the full simulation and judge runs were started",
+ "pilot": "6 tasks (first 3 retail + first 3 airline of the selection) x 1 trial x 3 designs = 18 conversations; 5 conversations x 2 modes x 2 repeats per judge",
+ "mean_cost_per_conversation_usd": {
+  "baseline": 0.022178166666666665,
+  "router": 0.023046,
+  "guarded": 0.023246666666666665
+ },
+ "planned_conversations": {
+  "baseline": 200,
+  "agent_fixed": 200,
+  "user_fixed": 200,
+  "router": 120,
+  "guarded": 120
+ },
+ "simulation_estimate_usd": 19.17,
+ "simulation_estimate_note": "upper bound: the memoised arms skip repeated calls of the fixed party",
+ "judge_cost_per_call_usd": {
+  "sonnet-5.5 first call of an item (cache write)": 0.012,
+  "sonnet-5.5 repeat (cache read)": 0.003,
+  "qwen3-235b": 0.001
+ },
+ "judge_plan": "originals = baseline trials 0-2 (120 items) + planted flaws (about 80 items); 2 judges x 2 modes x 5 repeats",
+ "judge_estimate_usd": 11.6,
+ "cap_usd": 35.0,
+ "decision": "total estimate below the cap; run everything, judges on baseline trials 0-2 rather than all 5 to keep margin",
+ "total_estimate_usd": 31.52
+}

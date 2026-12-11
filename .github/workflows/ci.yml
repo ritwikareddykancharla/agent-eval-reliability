@@ -1,0 +1,29 @@
+name: CI
+
+# Offline: no cloud credentials. The tau2 integration tests skip because the pinned tau2 package
+# (a large git dependency) and its data are not installed here; run them locally with `make test`.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: uv sync --frozen
+      - name: Lint
+        run: |
+          uv run ruff check src tests bench doc
+          uv run ruff format --check src tests bench
+      - name: Test
+        run: uv run pytest -q
+      - name: README tables match the results files
+        run: |
+          uv run python bench/render_readme.py
+          git diff --exit-code README.md

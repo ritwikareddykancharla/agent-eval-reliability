@@ -1,0 +1,21 @@
+# Unbuilt and untested: Docker is not installed on the machine this was written on.
+services:
+  viewer:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./bench/results:/app/bench/results:ro
+      - ./ui/data:/app/ui/data:ro
+
+  # docker compose run --rm bench   (needs AWS credentials for Bedrock, for example via ~/.aws)
+  bench:
+    build: .
+    profiles: ["bench"]
+    environment:
+      AWS_PROFILE: ${AWS_PROFILE:-default}
+      AWS_REGION: us-west-2
+    command: ["bash", "bench/run_bedrock.sh"]
+    volumes:
+      - ~/.aws:/root/.aws:ro
+      - ./bench/raw:/app/bench/raw

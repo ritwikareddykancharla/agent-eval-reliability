@@ -1,0 +1,13 @@
+{
+  "source_trajectories": 39,
+  "planted": {
+    "wrong_argument": 20,
+    "extra_write": 39,
+    "skipped_verification": 30
+  },
+  "not_applicable": {
+    "wrong_argument": 19,
+    "extra_write": 0,
+    "skipped_verification": 9
+  }
+}

@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+# tau2 domain data: downloaded and checksum-verified by bench/fetch_tau2_data.py
+/data/
+# viewer data (12 MB) is generated from bench/raw and bench/results by `make report`
+ui/data/
+# raw traces are committed compressed (bench/raw/*.jsonl.gz); the working copies are not
+bench/raw/*.jsonl
+bench/raw/run_log.txt
+bench/raw/judge_log.txt
+bench/raw/memo/
+doc/__pycache__/

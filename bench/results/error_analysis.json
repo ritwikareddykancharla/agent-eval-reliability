@@ -1,0 +1,101 @@
+{
+ "generated": "2026-12-11T07:54:39Z",
+ "by_arm": {
+  "baseline": {
+   "failures": 17,
+   "conversations": 120,
+   "categories": {
+    "wrong_write_arguments": 11,
+    "wrong_write_tool": 3,
+    "transferred_instead_of_acting": 1,
+    "required_information_not_communicated": 1,
+    "required_write_not_made": 1
+   }
+  },
+  "router": {
+   "failures": 28,
+   "conversations": 120,
+   "categories": {
+    "wrong_write_tool": 11,
+    "transferred_instead_of_acting": 6,
+    "required_write_not_made": 6,
+    "wrong_write_arguments": 5
+   }
+  },
+  "guarded": {
+   "failures": 28,
+   "conversations": 120,
+   "categories": {
+    "wrong_write_arguments": 11,
+    "required_write_not_made": 9,
+    "transferred_instead_of_acting": 4,
+    "wrong_write_tool": 3,
+    "unrequested_or_forbidden_write": 1
+   }
+  }
+ },
+ "examples": {
+  "baseline/wrong_write_tool": [
+   "bench/traces/baseline__retail-27__t0__wrong_write_tool.json",
+   "bench/traces/baseline__retail-27__t1__wrong_write_tool.json",
+   "bench/traces/baseline__airline-29__t0__wrong_write_tool.json"
+  ],
+  "baseline/wrong_write_arguments": [
+   "bench/traces/baseline__retail-32__t0__wrong_write_arguments.json",
+   "bench/traces/baseline__retail-61__t2__wrong_write_arguments.json",
+   "bench/traces/baseline__retail-49__t0__wrong_write_arguments.json"
+  ],
+  "baseline/transferred_instead_of_acting": [
+   "bench/traces/baseline__airline-37__t2__transferred_instead_of_acting.json"
+  ],
+  "baseline/required_information_not_communicated": [
+   "bench/traces/baseline__airline-18__t0__required_information_not_communicated.json"
+  ],
+  "baseline/required_write_not_made": [
+   "bench/traces/baseline__airline-8__t1__required_write_not_made.json"
+  ],
+  "router/wrong_write_tool": [
+   "bench/traces/router__retail-42__t2__wrong_write_tool.json",
+   "bench/traces/router__airline-29__t1__wrong_write_tool.json",
+   "bench/traces/router__airline-29__t2__wrong_write_tool.json"
+  ],
+  "router/transferred_instead_of_acting": [
+   "bench/traces/router__airline-37__t0__transferred_instead_of_acting.json",
+   "bench/traces/router__airline-37__t1__transferred_instead_of_acting.json",
+   "bench/traces/router__airline-37__t2__transferred_instead_of_acting.json"
+  ],
+  "router/wrong_write_arguments": [
+   "bench/traces/router__retail-49__t0__wrong_write_arguments.json",
+   "bench/traces/router__retail-49__t1__wrong_write_arguments.json",
+   "bench/traces/router__retail-49__t2__wrong_write_arguments.json"
+  ],
+  "router/required_write_not_made": [
+   "bench/traces/router__airline-19__t1__required_write_not_made.json",
+   "bench/traces/router__airline-19__t2__required_write_not_made.json",
+   "bench/traces/router__airline-22__t1__required_write_not_made.json"
+  ],
+  "guarded/wrong_write_arguments": [
+   "bench/traces/guarded__airline-16__t1__wrong_write_arguments.json",
+   "bench/traces/guarded__retail-49__t0__wrong_write_arguments.json",
+   "bench/traces/guarded__retail-49__t1__wrong_write_arguments.json"
+  ],
+  "guarded/required_write_not_made": [
+   "bench/traces/guarded__airline-16__t2__required_write_not_made.json",
+   "bench/traces/guarded__airline-44__t0__required_write_not_made.json",
+   "bench/traces/guarded__airline-44__t1__required_write_not_made.json"
+  ],
+  "guarded/transferred_instead_of_acting": [
+   "bench/traces/guarded__airline-29__t0__transferred_instead_of_acting.json",
+   "bench/traces/guarded__airline-29__t1__transferred_instead_of_acting.json",
+   "bench/traces/guarded__airline-29__t2__transferred_instead_of_acting.json"
+  ],
+  "guarded/unrequested_or_forbidden_write": [
+   "bench/traces/guarded__airline-6__t1__unrequested_or_forbidden_write.json"
+  ],
+  "guarded/wrong_write_tool": [
+   "bench/traces/guarded__airline-22__t1__wrong_write_tool.json",
+   "bench/traces/guarded__airline-22__t2__wrong_write_tool.json",
+   "bench/traces/guarded__retail-27__t1__wrong_write_tool.json"
+  ]
+ }
+}
